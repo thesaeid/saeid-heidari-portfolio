@@ -39,7 +39,10 @@ html {
 }
 
 body {
+  display: flex;
   min-width: 320px;
+  min-height: 100vh;
+  flex-direction: column;
   margin: 0;
   background: var(--color-background);
   color: var(--color-text);
@@ -48,6 +51,10 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1;
 }
 
 body,
@@ -65,6 +72,11 @@ a {
 
 a:hover {
   color: var(--color-accent);
+}
+
+a[target="_blank"]::after {
+  content: " \2197";
+  font-size: 0.82em;
 }
 
 :focus-visible {
@@ -192,6 +204,11 @@ textarea {
   color: var(--color-muted);
 }
 
+.prose-page a,
+.page-intro a {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 640px) {
   :root {
     --page-gutter: 20px;
@@ -199,6 +216,42 @@ textarea {
 
   .section {
     padding-block: 3.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 12vw, 3.25rem);
+  }
+
+  .page-intro,
+  .prose-page {
+    padding-block: 3.25rem;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .container,
+  .prose-page,
+  .page-intro {
+    width: 100%;
+  }
+
+  .page-intro,
+  .prose-page {
+    max-width: none;
+  }
+
+  a {
+    color: var(--color-text);
   }
 }
 

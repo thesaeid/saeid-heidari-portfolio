@@ -13,9 +13,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </div>
 
   <article class="container prose-page">
+    <h2>Professional information</h2>
+    <p>
+      Software engineering, public project work, and research interests are
+      available across this portfolio.
+    </p>
+
+    <p>
+      <a href={`${import.meta.env.BASE_URL}experience/`}>Experience</a>,
+      <a href={`${import.meta.env.BASE_URL}education/`}>Education</a>, and
+      <a href={`${import.meta.env.BASE_URL}projects/`}>Projects</a>
+      provide the currently verifiable information.
+    </p>
+
     <p class="notice">
-      A verified CV document has not yet been provided. Once available, this
-      page can link to an accessible PDF and offer a structured web summary.
+      A downloadable CV is not available yet because the verified PDF or CV
+      document has not been provided.
     </p>
   </article>
 </BaseLayout>
